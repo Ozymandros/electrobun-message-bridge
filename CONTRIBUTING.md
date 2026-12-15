@@ -37,7 +37,7 @@ This project follows the [Contributor Covenant](https://www.contributor-covenant
 
 ## Development setup
 
-**Requirements:** Node.js ≥ 18, pnpm ≥ 10
+**Requirements:** Node.js ≥ 20, pnpm ≥ 10
 
 ```bash
 # 1. Clone

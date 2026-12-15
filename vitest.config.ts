@@ -44,7 +44,14 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts'],
-      exclude: ['src/types.ts', 'src/electrobun.d.ts'],
+      exclude: [
+        'src/types.ts',
+        'src/electrobun.d.ts',
+        'src/types/**',
+        // Re-export barrels — no executable statements worth gating
+        'src/index.ts',
+        'src/view-entry.ts',
+      ],
       reporter: ['text', 'html'],
       thresholds: {
         statements: 80,

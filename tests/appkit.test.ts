@@ -36,6 +36,24 @@ describe('setupMainAppKit', () => {
     kit.dispose();
   });
 
+  it('supports custom dialog/shell prefixes and maxRequestTime', async () => {
+    const kit = await setupMainAppKit({
+      rpc: {
+        maxRequestTime: 3_000,
+        handlers: {
+          requests: {},
+          messages: {},
+        },
+      },
+      dialogs: { prefix: 'ui' },
+      shell: { prefix: 'os' },
+    });
+
+    expect(kit.rpc!.request.uiOpenFile).toBeTypeOf('function');
+    expect(kit.rpc!.request.osOpenExternal).toBeTypeOf('function');
+    kit.dispose();
+  });
+
   it('applies menu from yaml file', async () => {
     const tempDir = await mkdtemp(path.join(os.tmpdir(), 'electrobun-appkit-'));
 
@@ -46,6 +64,10 @@ describe('setupMainAppKit', () => {
       const kit = await setupMainAppKit({
         menu: {
           filePath,
+          format: 'yaml',
+          encoding: 'utf8',
+          actions: {},
+          commands: {},
           onAction: () => {},
         },
       });
@@ -57,6 +79,13 @@ describe('setupMainAppKit', () => {
     } finally {
       await rm(tempDir, { recursive: true, force: true });
     }
+  });
+
+  it('returns empty kit when no rpc or menu configured', async () => {
+    const kit = await setupMainAppKit({});
+    expect(kit.rpc).toBeUndefined();
+    expect(kit.menuSpec).toBeUndefined();
+    expect(() => kit.dispose()).not.toThrow();
   });
 });
 
@@ -77,6 +106,22 @@ describe('setupViewAppKit', () => {
 
     expect(kit.rpc).toBeDefined();
     expect(kit.view).toBeDefined();
+  });
+
+  it('defaults handlers and forwards maxRequestTime', () => {
+    const kit = setupViewAppKit({
+      rpc: {
+        maxRequestTime: 4_000,
+        handlers: { requests: {}, messages: {} },
+      },
+    });
+    expect(kit.rpc).toBeDefined();
+    expect(kit.view).toBeDefined();
+  });
+
+  it('works with empty options', () => {
+    const kit = setupViewAppKit();
+    expect(kit.rpc).toBeDefined();
   });
 });
 

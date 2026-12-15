@@ -21,10 +21,39 @@ describe('createDialogBunRequests', () => {
     expect(selected).toBe('/tmp/file.txt');
   });
 
+  it('open-file returns null when canceled or empty paths', async () => {
+    const requests = createDialogBunRequests();
+    Utils.showOpenDialog.mockResolvedValueOnce({ canceled: true, filePaths: [] });
+    await expect(requests.dialogOpenFile!({ options: {} })).resolves.toBeNull();
+
+    Utils.showOpenDialog.mockResolvedValueOnce({ canceled: false, filePaths: [] });
+    await expect(requests.dialogOpenFile!({})).resolves.toBeNull();
+  });
+
+  it('open-directory and save-file cover success and cancel paths', async () => {
+    const requests = createDialogBunRequests('dlg');
+
+    await expect(requests.dlgOpenDirectory!({ options: { title: 'Dir' } })).resolves.toBe('/tmp/file.txt');
+    expect(Utils.showOpenDialog).toHaveBeenCalledWith({ title: 'Dir', properties: ['openDirectory'] });
+
+    Utils.showOpenDialog.mockResolvedValueOnce({ canceled: true, filePaths: ['/x'] });
+    await expect(requests.dlgOpenDirectory!({})).resolves.toBeNull();
+
+    await expect(requests.dlgSaveFile!({ options: { title: 'Save' } })).resolves.toBe('/tmp/save.txt');
+    expect(Utils.showSaveDialog).toHaveBeenCalledWith({ title: 'Save' });
+
+    Utils.showSaveDialog.mockResolvedValueOnce({ canceled: true });
+    await expect(requests.dlgSaveFile!({})).resolves.toBeNull();
+
+    Utils.showSaveDialog.mockResolvedValueOnce({ canceled: false });
+    await expect(requests.dlgSaveFile!({ options: undefined })).resolves.toBeNull();
+  });
+
   it('message-box validates payload', async () => {
     const requests = createDialogBunRequests('dialog');
     await expect(requests.dialogMessageBox!({ options: { message: 'hi' } as never })).resolves.toBe(0);
     await expect(requests.dialogMessageBox!({ options: {} as never })).rejects.toThrow(/message/);
+    await expect(requests.dialogMessageBox!({} as never)).rejects.toThrow(/message/);
   });
 });
 

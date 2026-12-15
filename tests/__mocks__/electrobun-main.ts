@@ -39,7 +39,12 @@ export const ApplicationMenu = {
 
 export const Utils = {
   showOpenDialog: vi.fn(async () => ({ canceled: false, filePaths: ['/tmp/file.txt'] })),
-  showSaveDialog: vi.fn(async () => ({ canceled: false, filePath: '/tmp/save.txt' })),
+  showSaveDialog: vi.fn(
+    async (): Promise<{ canceled: boolean; filePath?: string }> => ({
+      canceled: false,
+      filePath: '/tmp/save.txt',
+    }),
+  ),
   showMessageBox: vi.fn(async () => ({ response: 0 })),
   openExternal: vi.fn(async () => undefined),
   openPath: vi.fn(async () => 'done'),

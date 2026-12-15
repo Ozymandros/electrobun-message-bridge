@@ -11,19 +11,31 @@
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('@grpc/grpc-js', () => {
-  const MockServer = vi.fn(() => ({
-    addService: vi.fn(),
-    bindAsync: vi.fn((_addr: unknown, _creds: unknown, cb: (err: null, port: number) => void) => {
-      setImmediate(() => cb(null, 50051));
-    }),
-    tryShutdown: vi.fn((cb: () => void) => {
+  // Vitest 5 requires real constructor implementations for `new …`.
+  const MockServer = vi.fn(function MockServer(this: Record<string, unknown>) {
+    this['addService'] = vi.fn();
+    this['bindAsync'] = vi.fn(
+      (_addr: unknown, _creds: unknown, cb: (err: null, port: number) => void) => {
+        setImmediate(() => cb(null, 50051));
+      },
+    );
+    this['tryShutdown'] = vi.fn((cb: () => void) => {
       setImmediate(() => cb());
-    }),
-  }));
+    });
+  });
 
-  const MockClientConstructor = vi.fn(function (this: Record<string, unknown>, _addr: unknown, _creds: unknown) {
+  const MockClientConstructor = vi.fn(function MockClient(
+    this: Record<string, unknown>,
+    _addr: unknown,
+    _creds: unknown,
+  ) {
     this['invoke'] = vi.fn(
-      (_req: unknown, _meta: unknown, _opts: unknown, cb: (err: null, res: { result: string; error: string }) => void) => {
+      (
+        _req: unknown,
+        _meta: unknown,
+        _opts: unknown,
+        cb: (err: null, res: { result: string; error: string }) => void,
+      ) => {
         setImmediate(() => cb(null, { result: '"ok"', error: '' }));
       },
     );

@@ -36,4 +36,15 @@ describe('defineMainRPC', () => {
 
     expect(() => rpc.send.ready!({ ok: true })).not.toThrow();
   });
+
+  it('forwards maxRequestTime when provided', () => {
+    defineMainRPC({
+      maxRequestTime: 1_500,
+      handlers: { requests: {}, messages: {} },
+    });
+
+    expect(BrowserView.defineRPC).toHaveBeenCalledWith(
+      expect.objectContaining({ maxRequestTime: 1_500 }),
+    );
+  });
 });
