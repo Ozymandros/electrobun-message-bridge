@@ -4,7 +4,26 @@
 
 import { describe, it, expect, vi } from 'vitest';
 import type { TransportAdapter, TransportHandler } from '../src/transport.js';
+import { InMemoryTransport } from '../src/transport.js';
 import { defineRemoteApi } from '../src/remote.js';
+
+describe('InMemoryTransport', () => {
+  it('invokes registered handlers and rejects missing channels', async () => {
+    const transport = new InMemoryTransport();
+    expect(transport.name).toBe('memory');
+
+    transport.handle('echo', async (payload) => payload);
+    await expect(transport.invoke('echo', { ok: true })).resolves.toEqual({ ok: true });
+    await expect(transport.invoke('missing', null)).rejects.toThrow(/No in-memory handler/);
+  });
+
+  it('dispose clears handlers', async () => {
+    const transport = new InMemoryTransport();
+    transport.handle('ping', async () => 'pong');
+    await transport.dispose();
+    await expect(transport.invoke('ping', null)).rejects.toThrow(/No in-memory handler/);
+  });
+});
 
 describe('TransportAdapter — interface contract', () => {
   it('satisfies interface: in-memory stub transport', async () => {

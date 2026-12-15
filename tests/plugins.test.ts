@@ -286,6 +286,31 @@ describe('DiagnosticsPlugin', () => {
     vi.useRealTimers();
   });
 
+  it('interval logs IPC counts or full snapshot based on includeSystemStats', async () => {
+    vi.useFakeTimers();
+    const logger = silentLogger();
+    const withStats = new DiagnosticsPlugin({ logIntervalMs: 50, includeSystemStats: true });
+    const countsOnly = new DiagnosticsPlugin({ logIntervalMs: 50, includeSystemStats: false });
+    const ctx = { name: 'diagnostics', logger };
+
+    withStats.init(ctx);
+    withStats.start(ctx);
+    await vi.advanceTimersByTimeAsync(60);
+    expect(logger.log.mock.calls.some((c) => String(c[0]).includes('Diagnostics snapshot'))).toBe(true);
+
+    logger.log.mockClear();
+    countsOnly.init(ctx);
+    countsOnly.start(ctx);
+    await vi.advanceTimersByTimeAsync(60);
+    expect(logger.log.mock.calls.some((c) => String(c[0]).includes('IPC counts'))).toBe(true);
+
+    withStats.stop(ctx);
+    countsOnly.stop(ctx);
+    withStats.dispose(ctx);
+    countsOnly.dispose(ctx);
+    vi.useRealTimers();
+  });
+
   it('integrates with PluginHost without conflict', () => {
     const host = new PluginHost({ logger: silentLogger() });
     expect(() => host.register(new DiagnosticsPlugin())).not.toThrow();
@@ -370,6 +395,41 @@ describe('UpdaterPlugin', () => {
     p.init(ctx);
     await p.check();
     expect(onError).toHaveBeenCalledWith(expect.objectContaining({ message: 'network-fail' }));
+  });
+
+  it('warns when engine has no checkForUpdates', async () => {
+    const logger = silentLogger();
+    const p = new UpdaterPlugin({ engine: {} });
+    p.init({ name: 'updater', logger });
+    await p.check();
+    expect(logger.warn).toHaveBeenCalledWith(expect.stringMatching(/no checkForUpdates/));
+  });
+
+  it('notifies rpc and downloads when update is available', async () => {
+    const onUpdateDownloaded = vi.fn();
+    const notifySend = vi.fn();
+    const engine: UpdaterEngine = {
+      checkForUpdates: vi.fn(async () => ({ updateAvailable: true, version: '3.0.0' })),
+      downloadUpdate: vi.fn(async () => undefined),
+      updateInfo: vi.fn(() => ({ updateReady: true })),
+    };
+    const p = new UpdaterPlugin({
+      engine,
+      onUpdateDownloaded,
+      notifyRpc: { request: {}, send: { updateAvailable: notifySend } },
+    });
+    const ctx = { name: 'updater', logger: silentLogger() };
+    p.init(ctx);
+    await p.check();
+    expect(notifySend).toHaveBeenCalledWith({ version: '3.0.0' });
+    expect(engine.downloadUpdate).toHaveBeenCalled();
+    expect(onUpdateDownloaded).toHaveBeenCalledWith({ version: '3.0.0' });
+    p.dispose(ctx);
+  });
+
+  it('uses Electrobun updater engine by default', () => {
+    const p = new UpdaterPlugin();
+    expect(p.name).toBe('updater');
   });
 });
 

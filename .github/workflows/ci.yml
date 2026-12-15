@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, master, develop]
+    branches: [main, master]
   pull_request:
     branches: [main, master, develop]
 
@@ -137,7 +137,7 @@ jobs:
           MISSING=0
           for f in \
             "$D/index.mjs" "$D/index.cjs" "$D/index.d.ts" \
-            "$D/preload.mjs" "$D/preload.cjs" "$D/preload.d.ts" \
+            "$D/view.mjs" "$D/view.cjs" "$D/view.d.ts" \
             "$D/integrations.mjs" "$D/integrations.cjs" "$D/integrations.d.ts" \
             "$D/menus.mjs" "$D/menus.cjs" "$D/menus.d.ts" \
             "$D/appkit.mjs" "$D/appkit.cjs" "$D/appkit.d.ts" \

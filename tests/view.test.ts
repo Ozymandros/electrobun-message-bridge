@@ -1,9 +1,11 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { Electroview } from 'electrobun/view';
 import { resetElectrobunViewMocks } from './__mocks__/electrobun-view.js';
 import { defineViewRPC, createElectroview } from '../src/view.js';
 
 beforeEach(() => {
   resetElectrobunViewMocks();
+  vi.spyOn(Electroview, 'defineRPC');
 });
 
 describe('defineViewRPC', () => {
@@ -18,6 +20,17 @@ describe('defineViewRPC', () => {
     });
 
     await expect(rpc.request.getTitle!({})).resolves.toBe('title');
+  });
+
+  it('forwards maxRequestTime when provided', () => {
+    defineViewRPC({
+      maxRequestTime: 2_000,
+      handlers: { requests: {}, messages: {} },
+    });
+
+    expect(Electroview.defineRPC).toHaveBeenCalledWith(
+      expect.objectContaining({ maxRequestTime: 2_000 }),
+    );
   });
 });
 
