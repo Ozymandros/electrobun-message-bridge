@@ -48,7 +48,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [18, 20, 22]
+        # Vitest 5 needs crypto.hash (Node 20+); Node 18 fails at startup.
+        node-version: [20, 22]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
