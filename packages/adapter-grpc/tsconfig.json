@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@ozymandros/electrobun-message-bridge": ["../../src/index.ts"],
+      "@ozymandros/electrobun-message-bridge/plugins": ["../../src/plugins.ts"],
+      "@ozymandros/electrobun-message-bridge/transport": ["../../src/transport.ts"],
+      "@ozymandros/electrobun-message-bridge/boundary": ["../../src/boundary.ts"]
+    },
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2020"],
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "dist",
+    "sourceMap": true,
+    "skipLibCheck": true
+  },
+  "references": [
+    { "path": "../.." }
+  ],
+  "include": ["src", "tests"],
+  "exclude": ["node_modules", "dist"]
+}

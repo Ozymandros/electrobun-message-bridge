@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@ozymandros/electrobun-message-bridge": ["./src/index.ts"],
+      "@ozymandros/electrobun-message-bridge/plugins": ["./src/plugins.ts"],
+      "@ozymandros/electrobun-message-bridge/transport": ["./src/transport.ts"],
+      "@ozymandros/electrobun-message-bridge/boundary": ["./src/boundary.ts"],
+      "@ozymandros/electrobun-message-bridge-adapter-grpc": ["./packages/adapter-grpc/src/index.ts"],
+      "@ozymandros/electrobun-message-bridge-adapter-stdio": ["./packages/adapter-stdio/src/index.ts"],
+      "@ozymandros/electrobun-message-bridge-adapter-named-pipe": ["./packages/adapter-named-pipe/src/index.ts"],
+      "@ozymandros/electrobun-message-bridge-adapter-assemblyscript": ["./packages/adapter-assemblyscript/src/index.ts"],
+      "electrobun/main": ["./tests/__mocks__/electrobun-main.ts"],
+      "electrobun/view": ["./tests/__mocks__/electrobun-view.ts"]
+    },
+    "lib": ["ES2020", "DOM"],
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "declaration": true,
+    "declarationMap": true,
+    "composite": true,
+    "outDir": "dist",
+    "sourceMap": true,
+    "skipLibCheck": true
+  },
+  "include": ["src", "tests", "packages/*/src"],
+  "exclude": ["node_modules", "dist"]
+}

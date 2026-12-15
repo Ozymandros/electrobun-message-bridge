@@ -1,0 +1,40 @@
+{
+  "name": "create-electrobun-rpc-app",
+  "version": "0.1.0",
+  "description": "Scaffold a new Electrobun app with typed RPC via @ozymandros/electrobun-message-bridge",
+  "keywords": [
+    "electrobun",
+    "scaffold",
+    "create",
+    "rpc",
+    "typescript",
+    "bun"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-electrobun-rpc-app": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^12.0.0",
+    "picocolors": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

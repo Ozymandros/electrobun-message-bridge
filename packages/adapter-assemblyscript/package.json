@@ -1,0 +1,60 @@
+{
+  "name": "@ozymandros/electrobun-message-bridge-adapter-assemblyscript",
+  "version": "0.3.0",
+  "description": "Optional AssemblyScript / WebAssembly adapter for @ozymandros/electrobun-message-bridge. Bridges WASM exports into typed RPC handlers via defineRemoteApi.",
+  "keywords": [
+    "electrobun",
+    "rpc",
+    "assemblyscript",
+    "wasm",
+    "webassembly",
+    "typescript",
+    "@ozymandros/electrobun-message-bridge"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ozymandros/electrobun-message-bridge.git"
+  },
+  "type": "module",
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "rimraf dist"
+  },
+  "peerDependencies": {
+    "@ozymandros/electrobun-message-bridge": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vitest/coverage-v8": "^1.6.1",
+    "@ozymandros/electrobun-message-bridge": "workspace:*",
+    "rimraf": "^5.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "@ozymandros/electrobun-message-bridge-adapter-named-pipe",
+  "version": "0.1.0",
+  "description": "Named Pipe / Unix socket transport adapter for @ozymandros/electrobun-message-bridge. Exposes typed RPC handlers over a local socket from the Bun main process.",
+  "keywords": [
+    "electrobun",
+    "rpc",
+    "named-pipe",
+    "unix-socket",
+    "transport",
+    "typescript",
+    "@ozymandros/electrobun-message-bridge"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "clean": "rimraf dist"
+  },
+  "peerDependencies": {
+    "@ozymandros/electrobun-message-bridge": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@vitest/coverage-v8": "^1.6.0",
+    "@ozymandros/electrobun-message-bridge": "workspace:*",
+    "rimraf": "^5.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}
