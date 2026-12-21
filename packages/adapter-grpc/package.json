@@ -51,12 +51,12 @@
   },
   "devDependencies": {
     "@grpc/grpc-js": "^1.9.0",
-    "@types/node": "^20.0.0",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
     "@ozymandros/electrobun-message-bridge": "workspace:*",
-    "rimraf": "^5.0.0",
-    "tsup": "^8.0.0",
-    "typescript": "^5.4.0",
+    "rimraf": "^6.1.5",
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }
